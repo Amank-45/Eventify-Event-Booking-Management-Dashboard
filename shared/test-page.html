@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventify Design System Test</title>
+    <!-- Note: In a real environment we would need a build step to compile SCSS to CSS. 
+         For this verification file, we assume a pre-compiled css file exists or we preview this 
+         after compiling. Since we are in a raw environment, we will link to a placeholder 
+         'style.css' which would be the compiled output of 'shared/styles/_index.scss'. 
+         
+         IMPORTANT: You must compile the SCSS to view this properly. 
+    -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Inline styles for layout of the test page only */
+        body { padding: 40px; }
+        section { margin-bottom: 60px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .color-swatch { width: 100%; height: 100px; border-radius: 8px; margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Eventify Design System</h1>
+        <p class="text-lead">Visual verification of shared styles and components.</p>
+        <hr style="margin: 40px 0; border: 0; border-top: 1px solid #e2e8f0;">
+
+        <section>
+            <h2>Typography</h2>
+            <h1>Heading 1</h1>
+            <h2>Heading 2</h2>
+            <h3>Heading 3</h3>
+            <h4>Heading 4</h4>
+            <h5>Heading 5</h5>
+            <h6>Heading 6</h6>
+            <p>Body text: Lorem ipsum, dolor sit amet consectetur adipisicing elit. <strong>Strong text</strong>, <em>emphasized text</em>, and <a href="#">links</a>.</p>
+            <p class="text-small">Small text: The quick brown fox jumps over the lazy dog.</p>
+            <p class="text-tiny">Tiny text: The quick brown fox jumps over the lazy dog.</p>
+        </section>
+
+        <section>
+            <h2>Buttons</h2>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn btn-primary">Primary</button>
+                <button class="btn btn-secondary">Secondary</button>
+                <button class="btn btn-accent">Accent</button>
+                <button class="btn btn-ghost">Ghost</button>
+                <button class="btn btn-primary" disabled>Disabled</button>
+            </div>
+            <br>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                <button class="btn btn-primary btn-sm">Small</button>
+                <button class="btn btn-primary">Default</button>
+                <button class="btn btn-primary btn-lg">Large</button>
+            </div>
+        </section>
+
+        <section>
+            <h2>Cards</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Simple Card</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>This is a standard card with header and body.</p>
+                    </div>
+                </div>
+                
+                <div class="card card-hover-lift">
+                    <div class="card-body">
+                        <h4>Hover Lift Card</h4>
+                        <p>Hover over me to see the lift effect.</p>
+                        <button class="btn btn-secondary btn-sm">Action</button>
+                    </div>
+                </div>
+
+                 <div class="card">
+                    <div class="card-header">
+                        <h4>Card with Footer</h4>
+                    </div>
+                    <div class="card-body">
+                        <p>Content goes here.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="text-small">Last updated 3 mins ago</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Forms</h2>
+            <div style="max-width: 600px;">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-control" placeholder="name@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Department</label>
+                    <select class="form-control">
+                        <option>Sales</option>
+                        <option>Marketing</option>
+                        <option>Engineering</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Message</label>
+                    <textarea class="form-control" placeholder="Leave a comment here"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="check1" checked>
+                        <label class="form-check-label" for="check1">
+                            Subscribe to newsletter
+                        </label>
+                    </div>
+                </div>
+
+                  <div class="form-group">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="radios" id="radio1" checked>
+                        <label class="form-check-label" for="radio1">
+                            Option 1
+                        </label>
+                    </div>
+                     <div class="form-check">
+                        <input class="form-check-input" type="radio" name="radios" id="radio2">
+                        <label class="form-check-label" for="radio2">
+                            Option 2
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

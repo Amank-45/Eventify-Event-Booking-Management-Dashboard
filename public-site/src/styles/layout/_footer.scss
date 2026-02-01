@@ -1,0 +1,50 @@
+@use '../../../../shared/styles/index' as shared;
+
+.footer {
+    background-color: shared.$color-slate-900;
+    color: shared.$color-slate-400;
+    padding: shared.$spacing-16 0 shared.$spacing-8;
+
+    &__container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: shared.$spacing-12;
+
+        @media (min-width: 768px) {
+            grid-template-columns: 2fr 1fr 1fr 1.5fr; // Better proportions
+        }
+    }
+
+    &__heading {
+        color: shared.$color-white;
+        margin-bottom: shared.$spacing-4;
+        font-weight: shared.$font-weight-bold;
+    }
+
+    &__links {
+        list-style: none;
+
+        li {
+            margin-bottom: shared.$spacing-3;
+        }
+
+        a {
+            color: shared.$color-slate-400;
+            text-decoration: none;
+            transition: color 0.2s;
+
+            &:hover {
+                color: shared.$color-white;
+                padding-left: 4px; // Subtle shift
+            }
+        }
+    }
+
+    &__bottom {
+        margin-top: shared.$spacing-12;
+        padding-top: shared.$spacing-8;
+        border-top: 1px solid shared.$color-slate-800;
+        text-align: center;
+        font-size: 0.875rem;
+    }
+}

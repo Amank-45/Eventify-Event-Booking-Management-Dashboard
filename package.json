@@ -1,0 +1,17 @@
+{
+  "name": "eventify",
+  "version": "1.0.0",
+  "description": "Event Booking & Management Dashboard",
+  "scripts": {
+    "compile:scss": "sass shared/styles/_index.scss shared/style.css --no-source-map",
+    "watch:scss": "sass --watch shared/styles/_index.scss shared/style.css",
+    "build:public": "sass public-site/src/styles/style.scss public-site/assets/css/style.css --no-source-map",
+    "watch:public": "sass --watch public-site/src/styles/style.scss public-site/assets/css/style.css"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "sass": "^1.70.0"
+  }
+}

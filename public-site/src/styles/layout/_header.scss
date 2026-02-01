@@ -1,0 +1,71 @@
+@use '../../../../shared/styles/index' as shared;
+
+.header {
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: shared.$spacing-4 0;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+
+    &__container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__logo {
+        font-family: shared.$font-family-display;
+        font-size: 1.5rem;
+        font-weight: shared.$font-weight-bold;
+        color: shared.$color-primary;
+    }
+
+    &__cta {
+        display: none;
+
+        @media (min-width: 768px) {
+            display: inline-block;
+        }
+    }
+}
+
+.nav {
+    display: none; // Mobile menu hidden by default (logic to be added)
+
+    @media (min-width: 768px) {
+        display: block;
+    }
+
+    &__list {
+        display: flex;
+        gap: shared.$spacing-6;
+        list-style: none;
+    }
+
+    &__link {
+        color: shared.$color-text-main;
+        text-decoration: none;
+        font-weight: shared.$font-weight-medium;
+        transition: color 0.2s;
+
+        &:hover {
+            color: shared.$color-primary;
+        }
+    }
+}
+
+.nav__toggle {
+    display: block;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+
+    @media (min-width: 768px) {
+        display: none;
+    }
+}

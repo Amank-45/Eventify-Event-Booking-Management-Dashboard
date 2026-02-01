@@ -1,0 +1,313 @@
+@use '@shared/styles/index' as shared;
+
+// -----------------------------------------------------------------------------
+// Layout
+// -----------------------------------------------------------------------------
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+    background-color: shared.$color-slate-50;
+    color: shared.$color-text-main;
+    font-family: shared.$font-family-base;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+.dashboard-view {
+    padding: shared.$spacing-8;
+    overflow-y: auto;
+}
+
+// -----------------------------------------------------------------------------
+// Sidebar
+// -----------------------------------------------------------------------------
+
+.sidebar {
+    width: 260px;
+    background-color: shared.$color-slate-900;
+    color: shared.$color-slate-300;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid shared.$color-slate-800;
+
+    &__logo {
+        padding: shared.$spacing-8;
+
+        h2 {
+            color: shared.$color-primary;
+            font-weight: shared.$font-weight-bold;
+            font-size: 1.5rem;
+            margin: 0;
+        }
+    }
+
+    &__nav {
+        flex: 1;
+        padding: 0 shared.$spacing-4;
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            margin-bottom: shared.$spacing-2;
+        }
+
+        a {
+            display: flex;
+            align-items: center;
+            padding: shared.$spacing-3 shared.$spacing-4;
+            color: inherit;
+            text-decoration: none;
+            border-radius: shared.$radius-md;
+            transition: all 0.2s;
+            font-weight: shared.$font-weight-medium;
+
+            &:hover {
+                background-color: shared.$color-slate-800;
+                color: shared.$color-white;
+            }
+
+            .icon {
+                margin-right: shared.$spacing-3;
+                font-family: 'Material Icons', sans-serif; // Placeholder for icons
+            }
+        }
+
+        li.active a {
+            background: shared.$gradient-primary;
+            color: shared.$color-white;
+            box-shadow: shared.$shadow-primary;
+        }
+    }
+
+    &__footer {
+        padding: shared.$spacing-8;
+        border-top: 1px solid shared.$color-slate-800;
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            color: shared.$color-slate-400;
+            text-decoration: none;
+            transition: color 0.2s;
+
+            &:hover {
+                color: shared.$color-white;
+            }
+
+            .icon {
+                margin-right: shared.$spacing-2;
+            }
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// TopBar
+// -----------------------------------------------------------------------------
+
+.topbar {
+    height: 72px;
+    background-color: shared.$color-white;
+    border-bottom: 1px solid shared.$color-border;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 shared.$spacing-8;
+
+    .search-bar {
+        position: relative;
+        width: 300px;
+
+        input {
+            width: 100%;
+            padding: shared.$spacing-2 shared.$spacing-4;
+            padding-left: shared.$spacing-10;
+            border: 1px solid shared.$color-slate-200;
+            border-radius: shared.$radius-md;
+            background-color: shared.$color-slate-50;
+
+            &:focus {
+                outline: none;
+                border-color: shared.$color-primary;
+                background-color: shared.$color-white;
+            }
+        }
+
+        .search-icon {
+            position: absolute;
+            left: shared.$spacing-3;
+            top: 50%;
+            transform: translateY(-50%);
+            color: shared.$color-text-muted;
+            font-size: 1.2rem;
+        }
+    }
+
+    .user-actions {
+        display: flex;
+        align-items: center;
+        gap: shared.$spacing-6;
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: shared.$color-text-muted;
+            font-size: 1.25rem;
+
+            &:hover {
+                color: shared.$color-primary;
+            }
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: shared.$spacing-3;
+
+            .username {
+                font-size: shared.$font-size-sm;
+                font-weight: shared.$font-weight-medium;
+                color: shared.$color-slate-700;
+            }
+
+            .avatar {
+                width: 36px;
+                height: 36px;
+                border-radius: shared.$radius-full;
+                background-color: shared.$color-primary-light;
+                color: shared.$color-primary;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: shared.$font-weight-bold;
+            }
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Dashboard Content
+// -----------------------------------------------------------------------------
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: shared.$spacing-8;
+
+    h1 {
+        font-size: 1.75rem;
+        font-weight: shared.$font-weight-bold;
+        color: shared.$color-slate-900;
+    }
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: shared.$spacing-6;
+    margin-bottom: shared.$spacing-8;
+
+    @media (min-width: 1024px) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.stats-card {
+    background: shared.$color-white;
+    padding: shared.$spacing-6;
+    border-radius: shared.$radius-xl;
+    box-shadow: shared.$shadow-sm;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: shared.$shadow-md;
+    }
+
+    &__title {
+        font-size: shared.$font-size-sm;
+        color: shared.$color-text-muted;
+        margin-bottom: shared.$spacing-2;
+        font-weight: shared.$font-weight-medium;
+    }
+
+    &__value {
+        font-size: 2rem;
+        font-weight: shared.$font-weight-bold;
+        color: shared.$color-slate-900;
+        margin-bottom: shared.$spacing-2;
+    }
+
+    &__change {
+        font-size: shared.$font-size-xs;
+        font-weight: shared.$font-weight-medium;
+
+        &.positive {
+            color: shared.$color-success;
+        }
+
+        &.negative {
+            color: shared.$color-error;
+        }
+    }
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th {
+        text-align: left;
+        padding: shared.$spacing-4;
+        font-size: shared.$font-size-xs;
+        text-transform: uppercase;
+        color: shared.$color-text-muted;
+        font-weight: shared.$font-weight-bold;
+        border-bottom: 1px solid shared.$color-slate-100;
+    }
+
+    td {
+        padding: shared.$spacing-4;
+        border-bottom: 1px solid shared.$color-slate-50;
+        font-size: shared.$font-size-sm;
+        color: shared.$color-slate-700;
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    tr:hover td {
+        background-color: shared.$color-slate-50;
+    }
+}
+
+.badge {
+    padding: 0.25rem 0.5rem;
+    border-radius: shared.$radius-sm;
+    font-size: shared.$font-size-xs;
+    font-weight: shared.$font-weight-bold;
+
+    &--paid {
+        background-color: rgba(shared.$color-success, 0.1);
+        color: darken(shared.$color-success, 10%);
+    }
+
+    &--pending {
+        background-color: rgba(shared.$color-warning, 0.1);
+        color: darken(shared.$color-warning, 10%);
+    }
+}

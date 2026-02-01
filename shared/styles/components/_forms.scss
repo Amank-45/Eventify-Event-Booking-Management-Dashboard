@@ -1,0 +1,112 @@
+// components/_forms.scss
+@use '../variables' as *;
+
+.form-group {
+    margin-bottom: $spacing-4;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: $spacing-2;
+    font-weight: $font-weight-medium;
+    color: $color-slate-700;
+    font-size: 0.875rem;
+}
+
+.form-control {
+    display: block;
+    width: 100%;
+    padding: $spacing-2 $spacing-3;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: $color-text-main;
+    background-color: $color-white;
+    background-clip: padding-box;
+    border: 1px solid $color-slate-300;
+    border-radius: $radius-md;
+    transition: $transition-fast;
+    appearance: none; // Reset native styles
+
+    &::placeholder {
+        color: $color-slate-400;
+        opacity: 1;
+    }
+
+    &:focus {
+        color: $color-text-main;
+        background-color: $color-white;
+        border-color: $color-primary;
+        outline: 0;
+        box-shadow: 0 0 0 3px $color-primary-light;
+    }
+
+    &:disabled,
+    &[readonly] {
+        background-color: $color-slate-100;
+        opacity: 1;
+        cursor: not-allowed;
+    }
+}
+
+// Textarea specific
+textarea.form-control {
+    min-height: 100px;
+    resize: vertical;
+}
+
+// Select specific
+select.form-control {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right $spacing-3 center;
+    background-size: 16px 12px;
+    padding-right: $spacing-8;
+}
+
+// Checkbox and Radio common
+.form-check {
+    display: flex;
+    align-items: flex-start; // Align top for multiline labels
+    margin-bottom: $spacing-2;
+    gap: $spacing-2;
+}
+
+.form-check-input {
+    flex-shrink: 0;
+    width: 1.25em;
+    height: 1.25em;
+    margin-top: 0.125em;
+    border: 1px solid $color-slate-300;
+    border-radius: 0.25em;
+    appearance: none;
+    cursor: pointer;
+    background-color: $color-white;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    transition: $transition-fast;
+
+    &:checked {
+        background-color: $color-primary;
+        border-color: $color-primary;
+    }
+
+    &:focus {
+        box-shadow: 0 0 0 3px $color-primary-light;
+        border-color: $color-primary;
+        outline: 0;
+    }
+}
+
+.form-check-input[type="checkbox"]:checked {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10l3 3l6-6'/%3e%3c/svg%3e");
+}
+
+.form-check-input[type="radio"] {
+    border-radius: 50%;
+
+    &:checked {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23fff'/%3e%3c/svg%3e");
+    }
+}

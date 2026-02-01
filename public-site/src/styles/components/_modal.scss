@@ -1,0 +1,88 @@
+@use '../../../../shared/styles/index' as shared;
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+
+    &__overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(shared.$color-black, 0.6);
+        backdrop-filter: blur(4px);
+    }
+
+    &__container {
+        position: relative;
+        background-color: shared.$color-white;
+        width: 90%;
+        max-width: 500px;
+        border-radius: shared.$radius-xl;
+        box-shadow: shared.$shadow-xl;
+        overflow: hidden;
+        transform: translateY(20px);
+        transition: transform 0.3s ease;
+        z-index: 1001;
+    }
+
+    &__header {
+        padding: shared.$spacing-6;
+        border-bottom: 1px solid shared.$color-slate-100;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    &__title {
+        font-size: 1.25rem;
+        font-weight: shared.$font-weight-bold;
+        color: shared.$color-slate-900;
+        margin: 0;
+    }
+
+    &__close {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: shared.$color-slate-400;
+        cursor: pointer;
+        padding: 0;
+        line-height: 1;
+
+        &:hover {
+            color: shared.$color-slate-900;
+        }
+    }
+
+    &__content {
+        padding: shared.$spacing-6;
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: shared.$spacing-4;
+        margin-top: shared.$spacing-6;
+    }
+
+    // Open State
+    &--open {
+        display: flex;
+        opacity: 1;
+
+        .modal__container {
+            transform: translateY(0);
+        }
+    }
+}

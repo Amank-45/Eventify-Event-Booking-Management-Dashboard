@@ -1,0 +1,41 @@
+@use '../../../shared/styles/index' as shared;
+
+// Components
+@use 'components/modal';
+
+// Layout
+@use 'layout/header';
+@use 'layout/footer';
+
+// Pages
+@use 'pages/landing';
+
+// Base overrides or globals
+body {
+    background-color: shared.$color-bg-body;
+    color: shared.$color-text-main;
+    font-family: shared.$font-family-base;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 shared.$spacing-4;
+}
+
+// Utility classes
+.btn-text {
+    color: shared.$color-primary;
+    font-weight: shared.$font-weight-medium;
+    text-decoration: none;
+
+    &:hover {
+        color: shared.$color-primary-hover;
+        text-decoration: underline;
+    }
+}
+
+.bg-light {
+    background-color: shared.$color-slate-50;
+}

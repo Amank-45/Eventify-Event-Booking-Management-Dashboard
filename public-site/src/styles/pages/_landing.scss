@@ -1,0 +1,245 @@
+@use '../../../../shared/styles/index' as shared;
+
+// Hero Section
+.hero {
+    padding: shared.$spacing-20 0 shared.$spacing-24;
+    text-align: center;
+    background: radial-gradient(circle at top right, shared.$color-primary-light 0%, transparent 40%),
+        radial-gradient(circle at bottom left, shared.$color-accent-light 0%, transparent 40%),
+        shared.$color-slate-50;
+    overflow: hidden;
+
+    &__title {
+        font-size: 3rem;
+        font-weight: 800; // Extra bold
+        margin-bottom: shared.$spacing-6;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        background: shared.$gradient-primary;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+
+        @media (min-width: 768px) {
+            font-size: 4.5rem;
+        }
+    }
+
+    &__subtitle {
+        font-size: 1.25rem;
+        color: shared.$color-slate-600;
+        margin-bottom: shared.$spacing-10;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.6;
+    }
+
+    &__actions {
+        display: flex;
+        gap: shared.$spacing-4;
+        justify-content: center;
+        flex-direction: column;
+
+        @media (min-width: 640px) {
+            flex-direction: row;
+        }
+    }
+}
+
+// Featured Events - Grid
+.section {
+    padding: shared.$spacing-16 0;
+
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: shared.$spacing-8;
+    }
+
+    &__title {
+        font-size: 2rem;
+        font-weight: shared.$font-weight-bold;
+        color: shared.$color-slate-900;
+        letter-spacing: -0.01em;
+    }
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: shared.$spacing-8;
+
+    @media (min-width: 768px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 1024px) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.event-card {
+    // Inherits base .card styles from shared component
+    // Adding specific overrides here
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+
+    &__image {
+        height: 220px;
+        background-color: shared.$color-slate-200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: shared.$color-slate-400;
+        font-weight: shared.$font-weight-medium;
+        position: relative;
+
+        // Placeholder gradient overlay
+        background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.05) 100%);
+    }
+
+    &__content {
+        padding: shared.$spacing-6;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__category {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-weight: shared.$font-weight-bold;
+        color: shared.$color-primary;
+        margin-bottom: shared.$spacing-2;
+    }
+
+    &__title {
+        margin: 0 0 shared.$spacing-2;
+        font-size: 1.25rem;
+        color: shared.$color-slate-900;
+        font-weight: shared.$font-weight-bold;
+        line-height: 1.4;
+    }
+
+    &__meta {
+        font-size: 0.875rem;
+        color: shared.$color-slate-500;
+        margin-bottom: shared.$spacing-6;
+        display: flex;
+        gap: shared.$spacing-4;
+        align-items: center;
+    }
+
+    // Push button to bottom
+    .btn {
+        margin-top: auto;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+// Category Grid
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: shared.$spacing-6;
+
+    @media (min-width: 640px) {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: shared.$spacing-10;
+    background: shared.$color-white;
+    border-radius: shared.$radius-xl;
+    text-decoration: none;
+    color: shared.$color-slate-700;
+    border: 1px solid transparent;
+    box-shadow: shared.$shadow-sm;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: shared.$shadow-lg;
+        color: shared.$color-primary;
+    }
+
+    &__icon {
+        font-size: 2.5rem;
+        margin-bottom: shared.$spacing-4;
+        transition: transform 0.3s ease;
+    }
+
+    &:hover &__icon {
+        transform: scale(1.1);
+    }
+
+    &__name {
+        font-weight: shared.$font-weight-semibold;
+    }
+}
+
+// Testimonials
+.testimonials {
+    background-color: shared.$color-white;
+}
+
+.testimonial-grid {
+    display: grid;
+    gap: shared.$spacing-6;
+
+    @media (min-width: 768px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.testimonial {
+    background: shared.$color-slate-50;
+    padding: shared.$spacing-8;
+    border-radius: shared.$radius-xl;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    position: relative;
+
+    // Quote icon decoration
+    &::before {
+        content: '"';
+        position: absolute;
+        top: shared.$spacing-4;
+        left: shared.$spacing-6;
+        font-size: 4rem;
+        line-height: 1;
+        color: shared.$color-primary-light;
+        font-family: serif;
+        opacity: 0.5;
+    }
+
+    &__text {
+        font-size: 1.125rem;
+        color: shared.$color-slate-700;
+        margin-bottom: shared.$spacing-6;
+        position: relative;
+        z-index: 1;
+        font-style: italic;
+    }
+
+    &__author {
+        font-weight: shared.$font-weight-bold;
+        color: shared.$color-slate-900;
+        font-style: normal;
+        display: block;
+
+        &::before {
+            content: '— ';
+            color: shared.$color-primary;
+        }
+    }
+}

@@ -1,0 +1,112 @@
+// components/_buttons.scss
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: $spacing-2 $spacing-4;
+    font-family: $font-family-base;
+    font-weight: $font-weight-medium;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    cursor: pointer;
+    user-select: none;
+    border: 1px solid transparent;
+    border-radius: $radius-md;
+    transition: $transition-base;
+    gap: $spacing-2;
+
+    &:focus {
+        outline: 2px solid offset $color-primary;
+        outline-offset: 2px;
+    }
+
+    &:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// VARIANTS
+// -----------------------------------------------------------------------------
+
+.btn-primary {
+    color: $color-white;
+    background-image: $gradient-primary;
+    background-size: 110% auto;
+    border: none; // Gradient buttons usually look better borderless
+    box-shadow: $shadow-primary;
+
+    &:hover {
+        background-image: $gradient-hover;
+        transform: translateY(-2px);
+        box-shadow: 0 15px 20px -5px rgba(79, 70, 229, 0.4);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+.btn-secondary {
+    color: $color-slate-900;
+    background-color: $color-white;
+    border-color: $color-slate-200;
+    box-shadow: $shadow-sm;
+
+    &:hover {
+        background-color: $color-slate-50;
+        border-color: $color-slate-300;
+    }
+}
+
+.btn-accent {
+    color: $color-white;
+    background-color: $color-accent;
+    border-color: $color-accent;
+    box-shadow: $shadow-sm;
+
+    &:hover {
+        background-color: $color-accent-hover;
+        border-color: $color-accent-hover;
+        transform: translateY(-1px);
+        box-shadow: $shadow-md;
+    }
+}
+
+.btn-ghost {
+    color: $color-primary;
+    background-color: transparent;
+
+    &:hover {
+        background-color: $color-primary-light;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// SIZES
+// -----------------------------------------------------------------------------
+
+.btn-sm {
+    padding: $spacing-1 $spacing-3;
+    font-size: 0.875rem;
+    border-radius: $radius-sm;
+}
+
+.btn-lg {
+    padding: $spacing-3 $spacing-6;
+    font-size: 1.125rem;
+    border-radius: $radius-lg;
+}
+
+.btn-block {
+    display: flex;
+    width: 100%;
+}

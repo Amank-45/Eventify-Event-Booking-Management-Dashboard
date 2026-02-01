@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventify - Event Management Simplified</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header__container">
+            <h1 class="header__logo">Eventify</h1>
+            <nav class="nav" aria-label="Main Navigation">
+                <ul class="nav__list">
+                    <li><a href="#hero" class="nav__link">Home</a></li>
+                    <li><a href="#featured" class="nav__link">Events</a></li>
+                    <li><a href="#categories" class="nav__link">Categories</a></li>
+                    <li><a href="#testimonials" class="nav__link">Testimonials</a></li>
+                </ul>
+            </nav>
+            <button class="btn btn--primary header__cta">Sign In</button>
+            <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section id="hero" class="hero" aria-labelledby="hero-title">
+            <div class="container hero__container">
+                <div class="hero__content">
+                    <h1 id="hero-title" class="hero__title">Discover & Book <br>Amazing Events</h1>
+                    <p class="hero__subtitle">The easiest way to find concerts, conferences, and workshops near you.</p>
+                    <div class="hero__actions">
+                        <a href="#featured" class="btn btn--primary btn--lg">Explore Events</a>
+                        <a href="#categories" class="btn btn--outline btn--lg">Browse Categories</a>
+                    </div>
+                </div>
+                <!-- Image or visual would go here -->
+            </div>
+        </section>
+
+        <!-- Featured Events -->
+        <section id="featured" class="section featured" aria-labelledby="featured-title">
+            <div class="container">
+                <header class="section__header">
+                    <div>
+                        <h2 id="featured-title" class="section__title">Featured Events</h2>
+                        <div class="filter-buttons" style="margin-top: 1rem;">
+                            <button class="btn btn--sm btn--outline active" data-filter="all">All</button>
+                            <button class="btn btn--sm btn--outline" data-filter="Music">Music</button>
+                            <button class="btn btn--sm btn--outline" data-filter="Tech">Tech</button>
+                            <button class="btn btn--sm btn--outline" data-filter="Art">Art</button>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="grid event-grid">
+                    <!-- Event Card 1 -->
+                    <article class="card event-card" data-category="Music">
+                        <div class="event-card__image"
+                            style="background-image: url('https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center;">
+                            <span class="sr-only">Concert Crowd</span>
+                        </div>
+                        <div class="event-card__content">
+                            <span class="event-card__category">Music</span>
+                            <h3 class="event-card__title">Summer Jazz Festival</h3>
+                            <div class="event-card__meta">
+                                <span class="date">Aug 15, 2026</span>
+                                <span class="location">Central Park, NY</span>
+                            </div>
+                            <button class="btn btn--sm btn--primary btn-book" type="button">Book Now</button>
+                        </div>
+                    </article>
+
+                    <!-- Event Card 2 -->
+                    <article class="card event-card" data-category="Tech">
+                        <div class="event-card__image"
+                            style="background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center;">
+                            <span class="sr-only">Tech Conference</span>
+                        </div>
+                        <div class="event-card__content">
+                            <span class="event-card__category">Tech</span>
+                            <h3 class="event-card__title">Global Tech Summit</h3>
+                            <div class="event-card__meta">
+                                <span class="date">Sep 20, 2026</span>
+                                <span class="location">San Francisco, CA</span>
+                            </div>
+                            <button class="btn btn--sm btn--primary btn-book" type="button">Book Now</button>
+                        </div>
+                    </article>
+
+                    <!-- Event Card 3 -->
+                    <article class="card event-card" data-category="Art">
+                        <div class="event-card__image"
+                            style="background-image: url('https://images.unsplash.com/photo-1536924940846-227afb31e2a5?auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center;">
+                            <span class="sr-only">Art Gallery</span>
+                        </div>
+                        <div class="event-card__content">
+                            <span class="event-card__category">Art</span>
+                            <h3 class="event-card__title">Modern Art Expo</h3>
+                            <div class="event-card__meta">
+                                <span class="date">Oct 05, 2026</span>
+                                <span class="location">London, UK</span>
+                            </div>
+                            <button class="btn btn--sm btn--primary btn-book" type="button">Book Now</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section id="categories" class="section categories bg-light" aria-labelledby="categories-title">
+            <div class="container">
+                <h2 id="categories-title" class="section__title">Browse by Category</h2>
+                <div class="grid category-grid">
+                    <a href="#featured" class="category-card" data-filter="Music"> <!-- Quick link back to filtering -->
+                        <span class="category-card__icon">🎵</span>
+                        <span class="category-card__name">Music</span>
+                    </a>
+                    <a href="#featured" class="category-card" data-filter="Tech">
+                        <span class="category-card__icon">💻</span>
+                        <span class="category-card__name">Tech</span>
+                    </a>
+                    <a href="#featured" class="category-card" data-filter="Art">
+                        <span class="category-card__icon">🎨</span>
+                        <span class="category-card__name">Arts</span>
+                    </a>
+                    <a href="#featured" class="category-card" data-filter="Food">
+                        <span class="category-card__icon">🍲</span>
+                        <span class="category-card__name">Food</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section id="testimonials" class="section testimonials" aria-labelledby="testimonials-title">
+            <div class="container">
+                <h2 id="testimonials-title" class="section__title">What People Say</h2>
+                <div class="grid testimonial-grid">
+                    <blockquote class="testimonial">
+                        <p class="testimonial__text">"Eventify made booking my concert tickets super easy. Highly
+                            recommended!"</p>
+                        <cite class="testimonial__author">- Sarah J.</cite>
+                    </blockquote>
+                    <blockquote class="testimonial">
+                        <p class="testimonial__text">"Great selection of local events. I found my weekend plans here."
+                        </p>
+                        <cite class="testimonial__author">- Mike T.</cite>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="modal" aria-hidden="true">
+        <div class="modal__overlay" tabindex="-1"></div>
+        <div class="modal__container" role="dialog" aria-modal="true">
+            <header class="modal__header">
+                <h3 class="modal__title">Book Event</h3>
+                <button class="modal__close" aria-label="Close modal">&times;</button>
+            </header>
+            <div class="modal__content">
+                <form class="booking-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email-book">Email</label>
+                        <input type="email" id="email-book" class="form-control" required
+                            placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="tickets">Number of Tickets</label>
+                        <select id="tickets" class="form-control">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4+</option>
+                        </select>
+                    </div>
+                    <div class="modal__actions">
+                        <button type="button" class="btn btn--secondary modal__cancel">Cancel</button>
+                        <button type="submit" class="btn btn--primary">Confirm Booking</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container footer__container">
+            <div class="footer__col">
+                <h4 class="footer__heading">Eventify</h4>
+                <p>Connecting you to the best experiences.</p>
+            </div>
+            <div class="footer__col">
+                <h4 class="footer__heading">Explore</h4>
+                <ul class="footer__links">
+                    <li><a href="#">Events</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Cities</a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <h4 class="footer__heading">Company</h4>
+                <ul class="footer__links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Privacy</a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <h4 class="footer__heading">Subscribe</h4>
+                <form class="newsletter-form">
+                    <label for="email" class="sr-only">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                    <button type="submit" class="btn btn--primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="container footer__bottom">
+            <p>&copy; 2026 Eventify. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="./src/scripts/main.js" type="module"></script>
+</body>
+
+</html>
